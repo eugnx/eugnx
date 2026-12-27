@@ -21,6 +21,17 @@ class MixtapeTests(unittest.TestCase):
         self.assertIn("Contribution data not yet available", empty)
         self.assertFalse(tracks)
 
+    def test_motion_and_language_mix(self):
+        svg, tracks = m.build_svg(CFG, m.demo_data())
+        root = ET.fromstring(svg)
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        self.assertEqual(root.attrib["viewBox"], "0 0 1000 740")
+        self.assertIn("prefers-reduced-motion", svg)
+        self.assertIn("TRACK LANGUAGE MIX", svg)
+        self.assertEqual(len(root.findall(".//s:g[@class='reel-spin']", ns)), 2)
+        self.assertEqual(len(root.findall(".//s:rect[@class='weekly-live']", ns)), 52)
+        self.assertEqual(len(tracks), 5)
+
     def test_tracks_filter_order_and_escape(self):
         d = m.demo_data()
         d["repos"].append({"name": "demo", "pushed_at":"2026-12-27"})

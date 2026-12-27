@@ -119,9 +119,13 @@ def circle(cx, cy, r, fill, stroke=None):
 def reel(cx, cy):
     items = [circle(cx, cy, 31, "#292925", "#51483c"),
              circle(cx, cy, 22, "#1a1b1b", "#d0a765")]
+    # Animate the spokes, not the reel housing, with a static fallback.
+    items.append(f'<g class="reel-spin" style="transform-origin:{cx}px {cy}px;'
+                 f'animation-duration:{9 if cx < 250 else 7}s">')
     for k in range(6):
         items.append(f'<rect x="{cx-3}" y="{cy-18}" width="6" height="9" rx="1.5" '
                      f'fill="#e1cfad" transform="rotate({60*k} {cx} {cy})"/>')
+    items.append("</g>")
     items.append(circle(cx, cy, 7, "#b28243"))
     return "".join(items)
 
@@ -143,13 +147,27 @@ def build_svg(cfg, data):
     T = svg_text
     R = rect
     C = circle
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" '
-             'viewBox="0 0 1000 650" role="img" aria-labelledby="title description">',
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" '
+             'viewBox="0 0 1000 740" role="img" aria-labelledby="title description">',
              '<title id="title">GitHub Mixtape</title>',
              '<desc id="description">Cassette-inspired profile, public repositories, stars, '
              'followers, and contribution activity over 52 weeks.</desc>',
-             R(0,0,1000,650,"#101617",22),
-             R(1,1,998,648,"none",22,"#394344")]
+             """<style>
+               @keyframes spin { to { transform:rotate(360deg); } }
+               @keyframes glow { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+               @keyframes vumeter { 0%,100% { transform:scaleY(.5); } 50% { transform:scaleY(1); } }
+               @keyframes tape { 0% { transform:translateX(-22px); opacity:0; } 20%,80% { opacity:.7; } 100% { transform:translateX(118px); opacity:0; } }
+               .reel-spin { transform-box:view-box; animation:spin 9s linear infinite; }
+               .pulse { animation:glow 2.9s ease-in-out infinite; }
+               .vu { transform-box:fill-box; transform-origin:center bottom; animation:vumeter 1.8s ease-in-out infinite; }
+               .tape-shine { animation:tape 3.8s linear infinite; }
+               .weekly-live { animation:glow 4.8s ease-in-out infinite; }
+               @media (prefers-reduced-motion: reduce) {
+                 .reel-spin,.pulse,.vu,.tape-shine,.weekly-live { animation:none !important; }
+               }
+             </style>""",
+             R(0,0,1000,740,"#101617",22),
+             R(1,1,998,738,"none",22,"#394344")]
     # Header and visual framing
     parts += [T(36,43,"GITHUB / MIXTAPE",13,"#e4ad55",700,True,spacing=2),
               T(964,43,"DEMO PREVIEW" if data.get("preview") else "SIDE A + SIDE B",12,
@@ -173,6 +191,8 @@ def build_svg(cfg, data):
               reel(164,269), reel(376,269),
               R(202,257,136,18,"#51402c",5),
               R(210,260,120,12,"#be9152",4),
+              '<clipPath id="tape-window"><rect x="210" y="260" width="120" height="12" rx="4"/></clipPath>',
+              '<g clip-path="url(#tape-window)"><rect class="tape-shine" x="211" y="260" width="18" height="12" rx="4" fill="#f3e5ca" opacity=".35"/></g>',
               f'<path d="M92 334 L116 312 H427 L451 334" fill="#222a2e" stroke="#424c50"/>',
               C(56,102,3,"#727b7a"), C(487,102,3,"#727b7a"),
               C(56,324,3,"#727b7a"), C(487,324,3,"#727b7a"),
@@ -201,10 +221,14 @@ def build_svg(cfg, data):
                   T(954,y+24,display_number(r.get("stargazers_count",0)),13,"#e4ad55",700,True,"end")]
     # Playback-inspired status, no fictional time or audio.
     parts += [R(36,357,928,45,"#25332d",9),
-              '<path d="M54 371 L54 388 L67 379.5 Z" fill="#b9d796"/>',
+              '<path class="pulse" d="M54 371 L54 388 L67 379.5 Z" fill="#b9d796"/>',
               T(80,383,"NOW IN ROTATION",11,"#b9d796",700,True,spacing=1.3),
               T(242,384,ellipsize(top["name"],43) if top else "Awaiting first sync",17,"#f3e5ca",700),
               T(946,383,"TOP TRACK",10,"#a6b1a9",700,True,"end",1)]
+    # Decorative VU meter is separate from the factual contribution graph.
+    if top:
+        for i,h in enumerate([8,15,11,20,13]):
+            parts.append(f'<rect class="vu" x="{808+i*9}" y="{389-h}" width="5" height="{h}" rx="1.5" fill="#b9d796" style="animation-delay:{-i*.27:.2f}s"/>')
     # Frequency display, values correspond to weekly contributions.
     parts += [T(36,434,"CONTRIBUTION FREQUENCIES",13,"#e4ad55",700,True,spacing=1.4),
               T(964,434,display_number(total)+" CONTRIBUTIONS / 52 WEEKS",11,"#9aa9a5",
@@ -217,20 +241,45 @@ def build_svg(cfg, data):
             x = 48+i*17.6
             height = max(2,bar)
             fill = "#e0a84c" if v > 0 else "#45534a"
-            parts.append(R(f"{x:.2f}",f"{524-height:.2f}",12, f"{height:.2f}",fill,2))
+            # Only brightness changes; the real contribution bar heights stay fixed.
+            if v > 0:
+                parts.append(f'<rect class="weekly-live" x="{x:.2f}" y="{524-height:.2f}" width="12" height="{height:.2f}" fill="{fill}" rx="2" style="animation-delay:{-i*.12:.2f}s"/>')
+            else:
+                parts.append(R(f"{x:.2f}",f"{524-height:.2f}",12,f"{height:.2f}",fill,2))
     else:
         parts.append(T(500,499,"Contribution data not yet available",15,"#8a9b97",anchor="middle"))
     parts += [T(36,554,"52 WEEKS AGO",10,"#849390",400,True),
               T(964,554,"THIS WEEK",10,"#849390",400,True,"end")]
+
+    # Mix proportions reflect the primary languages of the displayed tracks.
+    parts += [T(36,585,"TRACK LANGUAGE MIX",13,"#e4ad55",700,True,spacing=1.4),
+              T(964,585,f"{len(tracks)} TRACKS / PRIMARY LANGUAGES",11,"#9aa9a5",700,True,"end"),
+              R(36,599,928,12,"#25332d",6)]
+    counts = collections.Counter(r.get("language") or "Other" for r in tracks)
+    if counts:
+        offset = 36
+        parts += ['<clipPath id="language-mix"><rect x="36" y="599" width="928" height="12" rx="6"/></clipPath>',
+                  '<g clip-path="url(#language-mix)">']
+        for lang,count in counts.most_common():
+            w = 928*count/len(tracks)
+            parts.append(R(f"{offset:.3f}",599,f"{w:.3f}",12,LANG_COLORS.get(lang,"#a4b7aa")))
+            offset += w
+        parts.append("</g>")
+        for i,(lang,count) in enumerate(counts.most_common()):
+            x=36+i*(928/len(counts))
+            parts += [C(x+5,632,5,LANG_COLORS.get(lang,"#a4b7aa")),
+                      T(x+17,636,f"{ellipsize(lang,15)} · {count}",12,"#eae5d8",700,True)]
+    else:
+        parts.append(T(36,636,"Waiting for repository language data",12,"#9aa9a5",400,True))
 
     # Footer: compact, readable live stats strip
     for i,(label,n) in enumerate([("PUBLIC REPOS",data["repo_count"]),
                                    ("TOTAL STARS",data["stars"]),
                                    ("FOLLOWERS",data["followers"])]):
         x = 36+i*313
-        parts += [R(x,574,302,51,"#ede0c5",8),
-                  T(x+15,595,label,10,"#6e5637",700,True,spacing=1),
-                  T(x+287,609,display_number(n),26,"#242b2c",700,False,"end")]
+        parts += [R(x,665,302,51,"#ede0c5",8),
+                  T(x+15,686,label,10,"#6e5637",700,True,spacing=1),
+                  T(x+287,700,display_number(n),26,"#242b2c",700,False,"end")]
     parts.append("</svg>")
     return "\n".join(parts)+"\n", tracks
 

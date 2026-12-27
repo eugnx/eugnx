@@ -4,6 +4,8 @@
 
 **Computer Science Undergraduate · Aspiring Software Engineer · Backend & Full-Stack Development**
 
+<sub>Open to UK Software Engineering placements and internships.</sub>
+
 [Portfolio](https://eugenemahaso.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/eugenemahaso/) · [Email](mailto:eugenemahaso@gmail.com)
 
 [![Mixtape refresh](https://github.com/eugnx/eugnx/workflows/Refresh%20GitHub%20Mixtape/badge.svg)](https://github.com/eugnx/eugnx/actions/workflows/mixtape.yml)
@@ -34,6 +36,12 @@ I enjoy turning ideas into working software: designing REST APIs, modelling rela
 
 Other portfolio work includes Java desktop applications, SQL database design and responsive web development.
 
+<div align="center">
+
+<img src="assets/signal-chain.svg" width="100%" alt="Animated request flow: Next.js and React frontend communicates with a Spring Boot REST API, which persists data in MySQL using JPA." />
+
+</div>
+
 [Explore all public repositories](https://github.com/eugnx?tab=repositories)
 
 ## The studio — Tech stack
@@ -51,6 +59,9 @@ Other portfolio work includes Java desktop applications, SQL database design and
 
 </div>
 
+<details>
+<summary><strong>Explore my complete technical toolkit</strong></summary>
+
 | Area | Technologies and concepts |
 | --- | --- |
 | **Languages** | Java, C++, Python, JavaScript, TypeScript, SQL |
@@ -59,6 +70,8 @@ Other portfolio work includes Java desktop applications, SQL database design and
 | **Data** | MySQL, MongoDB, relational modelling, database normalisation |
 | **Tools** | Git, GitHub, IntelliJ IDEA, CLion, DataGrip, Postman |
 | **Engineering** | Object-oriented programming, version control, debugging, input validation, testing |
+
+</details>
 
 ## On repeat — Currently learning
 
@@ -76,7 +89,7 @@ Other portfolio work includes Java desktop applications, SQL database design and
 - [Wordquest](https://github.com/eugnx/Wordquest) — Python · ★ 0
 <!-- MIXTAPE:END -->
 
-<sub>The mixtape artwork, contribution equalizer, repository stars and this tracklist refresh automatically through GitHub Actions every six hours, subject to GitHub's scheduling and data availability.</sub>
+<sub>The mixtape artwork, contribution equalizer, track language mix, repository stars and this tracklist refresh automatically through GitHub Actions every six hours, subject to GitHub's scheduling and data availability.</sub>
 
 ---
 
