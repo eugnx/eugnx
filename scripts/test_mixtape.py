@@ -25,12 +25,44 @@ class MixtapeTests(unittest.TestCase):
         svg, tracks = m.build_svg(CFG, m.demo_data())
         root = ET.fromstring(svg)
         ns = {"s": "http://www.w3.org/2000/svg"}
-        self.assertEqual(root.attrib["viewBox"], "0 0 1000 740")
+        self.assertEqual(root.attrib["viewBox"], "0 0 1000 762")
         self.assertIn("prefers-reduced-motion", svg)
         self.assertIn("TRACK LANGUAGE MIX", svg)
         self.assertEqual(len(root.findall(".//s:g[@class='reel-spin']", ns)), 2)
         self.assertEqual(len(root.findall(".//s:rect[@class='weekly-live']", ns)), 52)
         self.assertEqual(len(tracks), 5)
+
+    def test_private_aggregates_do_not_disclose_names(self):
+        rows = [
+            {"private":True,"owner":{"login":"eugene"},"name":"SECRET-PROJECT","stargazers_count":3},
+            {"private":True,"owner":{"login":"someoneelse"},"name":"OTHER-SECRET","stargazers_count":9},
+            {"private":False,"owner":{"login":"eugene"},"name":"public","stargazers_count":7},
+        ]
+        with patch.object(m,"api_request",side_effect=[{"login":"eugene"},rows]) as api:
+            stats = m.collect_private_stats("eugene","test-token")
+        self.assertEqual(stats["count"],1)
+        self.assertEqual(stats["stars"],3)
+        self.assertEqual(set(stats),{"count","stars","as_of"})
+        self.assertIn("visibility=private",api.call_args_list[1].args[0])
+        data = m.demo_data()
+        data["private_stats"] = stats
+        data["private_live"] = True
+        art, tracks = m.build_svg(CFG,data)
+        ET.fromstring(art)
+        self.assertIn("TOTAL REPOS",art)
+        self.assertIn("PRIVATE REPOS",art)
+        self.assertIn("5 PUBLIC",art)
+        self.assertIn("ALL STARS",art)
+        self.assertNotIn("SECRET-PROJECT",art)
+        self.assertNotIn("OTHER-SECRET",art)
+        self.assertNotIn("SECRET-PROJECT",m.update_credits(m.START+m.END,tracks))
+        with patch.object(m,"load_private_snapshot",return_value=stats):
+            cached,live = m.refresh_private_stats("eugene",None)
+            self.assertEqual(cached,stats)
+            self.assertFalse(live)
+        with patch.object(m,"api_request",return_value={"login":"someoneelse"}):
+            with self.assertRaises(ValueError):
+                m.collect_private_stats("eugene","test-token")
 
     def test_tracks_filter_order_and_escape(self):
         d = m.demo_data()

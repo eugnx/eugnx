@@ -89,7 +89,7 @@ Other portfolio work includes Java desktop applications, SQL database design and
 - [Wordquest](https://github.com/eugnx/Wordquest) — Python · ★ 0
 <!-- MIXTAPE:END -->
 
-<sub>The mixtape artwork, contribution equalizer, track language mix, repository stars and this tracklist refresh automatically through GitHub Actions every six hours, subject to GitHub's scheduling and data availability.</sub>
+<sub>The mixtape artwork, contribution equalizer, track language mix, repository stars and this tracklist refresh through GitHub Actions every six hours, subject to GitHub's scheduling and data availability. Repository totals include public and private repositories; private figures are either refreshed using authorized read-only metadata access or shown as a dated snapshot. The tracklist and language mix contain public projects only.</sub>
 
 ---
 

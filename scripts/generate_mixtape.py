@@ -2,6 +2,7 @@
 """Generate a dependency-free GitHub profile mixtape from official APIs."""
 import argparse
 import collections
+import datetime
 import html
 import json
 import os
@@ -11,6 +12,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
+PRIVATE_STATS = ROOT / "assets/private-stats.json"
 API = "https://api.github.com"
 START = "<!-- MIXTAPE:START -->"
 END = "<!-- MIXTAPE:END -->"
@@ -70,6 +72,65 @@ def collect(username, token):
             "repo_count": user["public_repos"],
             "stars": sum(r.get("stargazers_count", 0) for r in repos),
             "repos": repos, "weekly": weekly, "preview": False}
+
+
+def collect_private_stats(username, token):
+    """Return only aggregates for the owner's private repositories; never persist names."""
+    identity = api_request("/user", token)
+    if not identity.get("login") or identity["login"].lower() != username.lower():
+        raise ValueError("Private metadata token must belong to the profile owner")
+    count = stars = 0
+    for page in range(1, 10001):
+        batch = api_request(
+            f"/user/repos?visibility=private&affiliation=owner&per_page=100&page={page}", token)
+        if not isinstance(batch, list):
+            raise ValueError("Invalid repository listing")
+        for r in batch:
+            if r.get("private") is not True:
+                continue
+            if r.get("owner", {}).get("login", "").lower() != username.lower():
+                continue
+            n = r["stargazers_count"]
+            if type(n) is not int or n < 0:
+                raise ValueError("Invalid star count")
+            count += 1
+            stars += n
+        if len(batch) < 100:
+            break
+    else:
+        raise ValueError("Private repository pagination did not finish")
+    return {"count": count, "stars": stars,
+            "as_of": datetime.datetime.now(datetime.timezone.utc).date().isoformat()}
+
+
+def load_private_snapshot():
+    """Only three deliberately public aggregate fields may leave private API data."""
+    try:
+        d = json.loads(PRIVATE_STATS.read_text(encoding="utf-8"))
+        if set(d) != {"count", "stars", "as_of"}:
+            return None
+        if any(type(d[key]) is not int or d[key] < 0 for key in ("count", "stars")):
+            return None
+        if datetime.date.fromisoformat(d["as_of"]).isoformat() != d["as_of"]:
+            return None
+        return d
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def refresh_private_stats(username, token):
+    """Use a separate read-only token; retain the dated snapshot if unavailable."""
+    cached = load_private_snapshot()
+    if not token:
+        return cached, False
+    try:
+        refreshed = collect_private_stats(username, token)
+    except (OSError, KeyError, TypeError, ValueError):
+        print("::warning::Private metadata refresh unavailable; retaining last verified snapshot.",
+              file=sys.stderr)
+        return cached, False
+    PRIVATE_STATS.write_text(json.dumps(refreshed, indent=2) + "\n", encoding="utf-8")
+    return refreshed, True
 
 
 def pick_tracks(repos, username, preferred):
@@ -144,11 +205,15 @@ def build_svg(cfg, data):
     top = tracks[0] if tracks else None
     weekly = data["weekly"]
     total = sum(weekly) if weekly is not None else None
+    private = data.get("private_stats")
+    private_count = private["count"] if private is not None else None
+    combined_count = data["repo_count"] + private_count if private_count is not None and data["repo_count"] is not None else None
+    combined_stars = data["stars"] + private["stars"] if private is not None and data["stars"] is not None else None
     T = svg_text
     R = rect
     C = circle
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" '
-             'viewBox="0 0 1000 740" role="img" aria-labelledby="title description">',
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="762" '
+             'viewBox="0 0 1000 762" role="img" aria-labelledby="title description">',
              '<title id="title">GitHub Mixtape</title>',
              '<desc id="description">Cassette-inspired profile, public repositories, stars, '
              'followers, and contribution activity over 52 weeks.</desc>',
@@ -166,8 +231,8 @@ def build_svg(cfg, data):
                  .reel-spin,.pulse,.vu,.tape-shine,.weekly-live { animation:none !important; }
                }
              </style>""",
-             R(0,0,1000,740,"#101617",22),
-             R(1,1,998,738,"none",22,"#394344")]
+             R(0,0,1000,762,"#101617",22),
+             R(1,1,998,760,"none",22,"#394344")]
     # Header and visual framing
     parts += [T(36,43,"GITHUB / MIXTAPE",13,"#e4ad55",700,True,spacing=2),
               T(964,43,"DEMO PREVIEW" if data.get("preview") else "SIDE A + SIDE B",12,
@@ -272,14 +337,31 @@ def build_svg(cfg, data):
     else:
         parts.append(T(36,636,"Waiting for repository language data",12,"#9aa9a5",400,True))
 
-    # Footer: compact, readable live stats strip
-    for i,(label,n) in enumerate([("PUBLIC REPOS",data["repo_count"]),
-                                   ("TOTAL STARS",data["stars"]),
-                                   ("FOLLOWERS",data["followers"])]):
-        x = 36+i*313
-        parts += [R(x,665,302,51,"#ede0c5",8),
-                  T(x+15,686,label,10,"#6e5637",700,True,spacing=1),
-                  T(x+287,700,display_number(n),26,"#242b2c",700,False,"end")]
+    # Footer: public + private aggregate counts only; private tracks stay hidden.
+    stats = ([
+        ("TOTAL REPOS", combined_count, display_number(data["repo_count"]) + " PUBLIC"),
+        ("PRIVATE REPOS", private_count, "INCLUDED"),
+        ("ALL STARS", combined_stars, ""),
+        ("FOLLOWERS", data["followers"], ""),
+    ] if private else [
+        ("PUBLIC REPOS", data["repo_count"], ""),
+        ("PRIVATE REPOS", None, "UNAVAILABLE"),
+        ("PUBLIC STARS", data["stars"], ""),
+        ("FOLLOWERS", data["followers"], ""),
+    ])
+    for i,(label,n,sub) in enumerate(stats):
+        x = 36+i*235
+        parts += [R(x,665,223,51,"#ede0c5",8),
+                  T(x+13,685,label,10,"#6e5637",700,True,spacing=.7),
+                  T(x+210,700,display_number(n),26,"#242b2c",700,False,"end")]
+        if sub:
+            parts.append(T(x+13,705,sub,9,"#6e5637",700,True))
+    if private is not None:
+        status = "PRIVATE METADATA REFRESHED" if data.get("private_live") else "PRIVATE TOTALS: LAST VERIFIED SNAPSHOT"
+        parts.append(T(36,741,f"{status} / {private['as_of']} UTC",11,"#9aa9a5",700,True))
+    else:
+        parts.append(T(36,741,"PRIVATE REPOSITORY METADATA NOT CONNECTED",11,"#9aa9a5",700,True))
+    parts.append(T(964,741,"PUBLIC TRACKS ONLY",10,"#849390",700,True,"end"))
     parts.append("</svg>")
     return "\n".join(parts)+"\n", tracks
 
@@ -339,6 +421,8 @@ def main():
     if not token or not username:
         sys.exit("Set GH_TOKEN and GITHUB_USERNAME, or run the included GitHub Actions workflow.")
     data = collect(username,token)
+    data["private_stats"], data["private_live"] = refresh_private_stats(
+        username, os.environ.get("MIXTAPE_PRIVATE_TOKEN"))
     svg, tracks = build_svg(cfg,data)
     new_readme = update_credits((ROOT/"README.md").read_text(encoding="utf-8"),tracks)
     (ROOT/"assets/mixtape.svg").write_text(svg,encoding="utf-8")
