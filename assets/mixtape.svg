@@ -83,7 +83,7 @@
 <rect class="vu" x="835" y="369" width="5" height="20" rx="1.5" fill="#b9d796" style="animation-delay:-0.81s"/>
 <rect class="vu" x="844" y="376" width="5" height="13" rx="1.5" fill="#b9d796" style="animation-delay:-1.08s"/>
 <text x="36" y="434" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.4">CONTRIBUTION FREQUENCIES</text>
-<text x="964" y="434" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">116 CONTRIBUTIONS / 52 WEEKS</text>
+<text x="964" y="434" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">117 CONTRIBUTIONS / 52 WEEKS</text>
 <rect x="36" y="447" width="928" height="91" rx="9" fill="#151f1f"/>
 <rect x="48.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
 <rect x="65.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
@@ -136,7 +136,7 @@
 <rect class="weekly-live" x="892.80" y="489.00" width="12" height="35.00" fill="#e0a84c" rx="2" style="animation-delay:-5.76s"/>
 <rect class="weekly-live" x="910.40" y="489.00" width="12" height="35.00" fill="#e0a84c" rx="2" style="animation-delay:-5.88s"/>
 <rect class="weekly-live" x="928.00" y="464.00" width="12" height="60.00" fill="#e0a84c" rx="2" style="animation-delay:-6.00s"/>
-<rect class="weekly-live" x="945.60" y="494.00" width="12" height="30.00" fill="#e0a84c" rx="2" style="animation-delay:-6.12s"/>
+<rect class="weekly-live" x="945.60" y="489.00" width="12" height="35.00" fill="#e0a84c" rx="2" style="animation-delay:-6.12s"/>
 <text x="36" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">52 WEEKS AGO</text>
 <text x="964" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="end">THIS WEEK</text>
 <text x="36" y="585" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.4">TRACK LANGUAGE MIX</text>
