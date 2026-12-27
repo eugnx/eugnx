@@ -11,7 +11,7 @@
 <rect x="65" y="110" width="413" height="136" rx="11" fill="#f3e5ca"/>
 <rect x="65" y="110" width="413" height="31" rx="9" fill="#ae7124"/>
 <rect x="65" y="132" width="413" height="9" rx="0" fill="#ae7124"/>
-<text x="81" y="131" fill="#fff4dc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.5">A  /  MULTI-LANGUAGE</text>
+<text x="81" y="131" fill="#fff4dc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.5">A  /  PYTHON</text>
 <text x="462" y="131" fill="#fff4dc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">STEREO</text>
 <text x="81" y="177" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">Eugene Mahaso</text>
 <text x="82" y="199" fill="#73532d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.6">CODE COLLECTION</text>
@@ -34,29 +34,97 @@
 <circle cx="360" cy="325" r="3" fill="#101617"/>
 <text x="532" y="100" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="2">IN ROTATION</text>
 <text x="964" y="100" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">STARS</text>
-<text x="532" y="139" fill="#9aa9a5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Waiting for repository data</text>
-<rect x="532" y="176" width="432" height="1" rx="0" fill="#252f2e"/>
-<rect x="532" y="219" width="432" height="1" rx="0" fill="#252f2e"/>
-<rect x="532" y="262" width="432" height="1" rx="0" fill="#252f2e"/>
+<rect x="523" y="113" width="441" height="40" rx="7" fill="#26322e"/>
+<text x="535" y="138" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start">01</text>
+<circle cx="575" cy="130" r="5" fill="#e9ab53"/>
+<text x="588" y="134" fill="#f1ece0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">CityRide_lite</text>
+<text x="588" y="147" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">Java</text>
+<text x="954" y="137" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">0</text>
+<text x="535" y="181" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start">02</text>
+<circle cx="575" cy="173" r="5" fill="#e9ab53"/>
+<text x="588" y="177" fill="#f1ece0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">frontend</text>
+<text x="588" y="190" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">Java</text>
+<text x="954" y="180" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">0</text>
+<text x="535" y="224" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start">03</text>
+<circle cx="575" cy="216" r="5" fill="#ed759a"/>
+<text x="588" y="220" fill="#f1ece0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">TopTrumpCompleteClone</text>
+<text x="588" y="233" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">C++</text>
+<text x="954" y="223" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">0</text>
+<text x="535" y="267" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start">04</text>
+<circle cx="575" cy="259" r="5" fill="#6eb4e7"/>
+<text x="588" y="263" fill="#f1ece0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Wordquest</text>
+<text x="588" y="276" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">Python</text>
+<text x="954" y="266" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">0</text>
 <rect x="532" y="305" width="432" height="1" rx="0" fill="#252f2e"/>
 <rect x="36" y="357" width="928" height="45" rx="9" fill="#25332d"/>
 <path d="M54 371 L54 388 L67 379.5 Z" fill="#b9d796"/>
 <text x="80" y="383" fill="#b9d796" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.3">NOW IN ROTATION</text>
-<text x="242" y="384" fill="#f3e5ca" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Awaiting first sync</text>
+<text x="242" y="384" fill="#f3e5ca" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">CityRide_lite</text>
 <text x="946" y="383" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">TOP TRACK</text>
 <text x="36" y="434" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.4">CONTRIBUTION FREQUENCIES</text>
-<text x="964" y="434" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">— CONTRIBUTIONS / 52 WEEKS</text>
+<text x="964" y="434" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">112 CONTRIBUTIONS / 52 WEEKS</text>
 <rect x="36" y="447" width="928" height="91" rx="9" fill="#151f1f"/>
-<text x="500" y="499" fill="#8a9b97" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Contribution data not yet available</text>
+<rect x="48.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="65.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="83.20" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="100.80" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="118.40" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="136.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="153.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="171.20" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="188.80" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="206.40" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="224.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="241.60" y="509.00" width="12" height="15.00" rx="2" fill="#e0a84c"/>
+<rect x="259.20" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="276.80" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="294.40" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="312.00" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="329.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="347.20" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="364.80" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="382.40" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="400.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="417.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="435.20" y="514.00" width="12" height="10.00" rx="2" fill="#e0a84c"/>
+<rect x="452.80" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="470.40" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="488.00" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="505.60" y="514.00" width="12" height="10.00" rx="2" fill="#e0a84c"/>
+<rect x="523.20" y="484.00" width="12" height="40.00" rx="2" fill="#e0a84c"/>
+<rect x="540.80" y="509.00" width="12" height="15.00" rx="2" fill="#e0a84c"/>
+<rect x="558.40" y="459.00" width="12" height="65.00" rx="2" fill="#e0a84c"/>
+<rect x="576.00" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="593.60" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="611.20" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="628.80" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="646.40" y="504.00" width="12" height="20.00" rx="2" fill="#e0a84c"/>
+<rect x="664.00" y="484.00" width="12" height="40.00" rx="2" fill="#e0a84c"/>
+<rect x="681.60" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="699.20" y="522.00" width="12" height="2.00" rx="2" fill="#45534a"/>
+<rect x="716.80" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="734.40" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="752.00" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="769.60" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="787.20" y="474.00" width="12" height="50.00" rx="2" fill="#e0a84c"/>
+<rect x="804.80" y="509.00" width="12" height="15.00" rx="2" fill="#e0a84c"/>
+<rect x="822.40" y="504.00" width="12" height="20.00" rx="2" fill="#e0a84c"/>
+<rect x="840.00" y="519.00" width="12" height="5.00" rx="2" fill="#e0a84c"/>
+<rect x="857.60" y="494.00" width="12" height="30.00" rx="2" fill="#e0a84c"/>
+<rect x="875.20" y="494.00" width="12" height="30.00" rx="2" fill="#e0a84c"/>
+<rect x="892.80" y="489.00" width="12" height="35.00" rx="2" fill="#e0a84c"/>
+<rect x="910.40" y="489.00" width="12" height="35.00" rx="2" fill="#e0a84c"/>
+<rect x="928.00" y="464.00" width="12" height="60.00" rx="2" fill="#e0a84c"/>
+<rect x="945.60" y="514.00" width="12" height="10.00" rx="2" fill="#e0a84c"/>
 <text x="36" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">52 WEEKS AGO</text>
 <text x="964" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="end">THIS WEEK</text>
 <rect x="36" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
 <text x="51" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">PUBLIC REPOS</text>
-<text x="323" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+<text x="323" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">5</text>
 <rect x="349" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
 <text x="364" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">TOTAL STARS</text>
-<text x="636" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+<text x="636" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">0</text>
 <rect x="662" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
 <text x="677" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">FOLLOWERS</text>
-<text x="949" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+<text x="949" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">1</text>
 </svg>

@@ -15,7 +15,10 @@ I'm Eugene, a Computer Science undergraduate and aspiring software engineer. I e
 ### Track credits
 
 <!-- MIXTAPE:START -->
-*The tracklist will appear after the first GitHub Actions run.*
+- [CityRide_lite](https://github.com/eugnx/CityRide_lite) — Java · ★ 0
+- [frontend](https://github.com/eugnx/frontend) — Java · ★ 0
+- [TopTrumpCompleteClone](https://github.com/eugnx/TopTrumpCompleteClone) — C++ · ★ 0
+- [Wordquest](https://github.com/eugnx/Wordquest) — Python · ★ 0
 <!-- MIXTAPE:END -->
 
 <sub>Automatically refreshed by GitHub Actions every six hours. Statistics reflect GitHub data available to the workflow.</sub>
