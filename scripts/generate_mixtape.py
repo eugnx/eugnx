@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Generate a dependency-free GitHub profile mixtape from official APIs."""
+import argparse
+import collections
+import html
+import json
+import os
+from pathlib import Path
+import sys
+import urllib.parse
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://api.github.com"
+START = "<!-- MIXTAPE:START -->"
+END = "<!-- MIXTAPE:END -->"
+LANG_COLORS = {"Java": "#e9ab53", "Python": "#6eb4e7", "C++": "#ed759a",
+               "C": "#a7adb9", "TypeScript": "#83c6e7", "JavaScript": "#f4ce66",
+               "HTML": "#f69173", "CSS": "#bd9ce9", "Go": "#75d7cf"}
+
+
+def api_request(path, token, body=None):
+    """Use only the official GitHub API; never expose tokens in errors."""
+    req = urllib.request.Request(
+        API + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Authorization": "Bearer " + token,
+                 "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json",
+                 "User-Agent": "github-profile-mixtape"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.load(res)
+
+
+def collect(username, token):
+    owner = urllib.parse.quote(username, safe="")
+    user = api_request("/users/" + owner, token)
+    repos = []
+    for page in range(1, 10001):
+        batch = api_request(
+            f"/users/{owner}/repos?type=owner&sort=pushed&per_page=100&page={page}", token)
+        repos += [r for r in batch if not r.get("private") and
+                  r.get("owner", {}).get("login", "").lower() == username.lower()]
+        if len(batch) < 100:
+            break
+
+    query = """query Mixtape($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            weeks { contributionDays { contributionCount date } }
+          }
+        }
+      }
+    }"""
+    weekly = None
+    try:
+        g = api_request("/graphql", token, {"query": query, "variables": {"login": username}})
+        if g.get("errors"):
+            raise ValueError("GraphQL contribution query was not permitted")
+        weeks = g["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+        weekly = [sum(day["contributionCount"] for day in w["contributionDays"])
+                  for w in weeks][-52:]
+        weekly = [0] * (52 - len(weekly)) + weekly
+    except (OSError, KeyError, TypeError, ValueError):
+        print("::warning::Contribution data unavailable. See SETUP.md for MIXTAPE_TOKEN.",
+              file=sys.stderr)
+
+    return {"username": username, "followers": user["followers"],
+            "repo_count": user["public_repos"],
+            "stars": sum(r.get("stargazers_count", 0) for r in repos),
+            "repos": repos, "weekly": weekly, "preview": False}
+
+
+def pick_tracks(repos, username, preferred):
+    candidates = [r for r in repos if not r.get("archived") and
+                  not r.get("fork") and r["name"].lower() != username.lower()]
+    by_name = {r["name"].lower(): r for r in candidates}
+    selected = []
+    for name in preferred:
+        r = by_name.get(name.lower())
+        if r and r not in selected:
+            selected.append(r)
+    for r in sorted(candidates, key=lambda x: (x.get("pushed_at") or "", x["name"]),
+                    reverse=True):
+        if r not in selected:
+            selected.append(r)
+    return selected[:5]
+
+
+def ellipsize(value, maxlen):
+    value = str(value)
+    return value if len(value) <= maxlen else value[:maxlen-1] + "…"
+
+
+def safe(value):
+    return html.escape(str(value), quote=True)
+
+
+def svg_text(x, y, value, size=14, color="#eae5d8", weight=400,
+             mono=False, anchor="start", spacing=None):
+    font = "ui-monospace, SFMono-Regular, Consolas, monospace" if mono else "Arial, Helvetica, sans-serif"
+    space = f' letter-spacing="{spacing}"' if spacing is not None else ""
+    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="{font}" '
+            f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}"{space}>'
+            f'{safe(value)}</text>')
+
+
+def rect(x, y, w, h, fill, rx=0, stroke=None):
+    s = f' stroke="{stroke}"' if stroke else ""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{s}/>'
+
+
+def circle(cx, cy, r, fill, stroke=None):
+    s = f' stroke="{stroke}"' if stroke else ""
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"{s}/>'
+
+
+def reel(cx, cy):
+    items = [circle(cx, cy, 31, "#292925", "#51483c"),
+             circle(cx, cy, 22, "#1a1b1b", "#d0a765")]
+    for k in range(6):
+        items.append(f'<rect x="{cx-3}" y="{cy-18}" width="6" height="9" rx="1.5" '
+                     f'fill="#e1cfad" transform="rotate({60*k} {cx} {cy})"/>')
+    items.append(circle(cx, cy, 7, "#b28243"))
+    return "".join(items)
+
+
+def display_number(n):
+    return "—" if n is None else f"{n:,}"
+
+
+def build_svg(cfg, data):
+    tracks = pick_tracks(data["repos"], data["username"], cfg["featured_repositories"])
+    languages = collections.Counter(r.get("language") for r in data["repos"]
+                                     if r.get("language") and not r.get("fork"))
+    main_lang = languages.most_common(1)[0][0] if languages else "MULTI-LANGUAGE"
+    name = ellipsize(cfg["display_name"], 25)
+    title = ellipsize(cfg["album_title"], 33)
+    top = tracks[0] if tracks else None
+    weekly = data["weekly"]
+    total = sum(weekly) if weekly is not None else None
+    T = svg_text
+    R = rect
+    C = circle
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" '
+             'viewBox="0 0 1000 650" role="img" aria-labelledby="title description">',
+             '<title id="title">GitHub Mixtape</title>',
+             '<desc id="description">Cassette-inspired profile, public repositories, stars, '
+             'followers, and contribution activity over 52 weeks.</desc>',
+             R(0,0,1000,650,"#101617",22),
+             R(1,1,998,648,"none",22,"#394344")]
+    # Header and visual framing
+    parts += [T(36,43,"GITHUB / MIXTAPE",13,"#e4ad55",700,True,spacing=2),
+              T(964,43,"DEMO PREVIEW" if data.get("preview") else "SIDE A + SIDE B",12,
+                "#9aa9a5",700,True,"end",1.4),
+              R(36,58,928,1,"#303a3a")]
+
+    # Large cassette in a custom, warm analogue style
+    parts += [R(36,81,471,264,"#222a2e",20,"#3d4749"),
+              R(47,92,449,242,"#171c20",15,"#465051"),
+              R(65,110,413,136,"#f3e5ca",11),
+              R(65,110,413,31,"#ae7124",9),
+              R(65,132,413,9,"#ae7124"),
+              T(81,131,"A  /  "+ellipsize(main_lang.upper(),20),11,"#fff4dc",700,True,spacing=1.5),
+              T(462,131,"STEREO",10,"#fff4dc",700,True,"end",1),
+              T(81,177,name,29,"#242b2c",700),
+              T(82,199,title,12,"#73532d",700,True,spacing=1.6),
+              R(79,211,385,6,"#d1b987",3),
+              R(79,221,385,3,"#bd822f",1.5),
+              R(120,236,300,65,"#101517",32,"#4a4941"),
+              R(151,251,238,30,"#3a3124",15),
+              reel(164,269), reel(376,269),
+              R(202,257,136,18,"#51402c",5),
+              R(210,260,120,12,"#be9152",4),
+              f'<path d="M92 334 L116 312 H427 L451 334" fill="#222a2e" stroke="#424c50"/>',
+              C(56,102,3,"#727b7a"), C(487,102,3,"#727b7a"),
+              C(56,324,3,"#727b7a"), C(487,324,3,"#727b7a"),
+              C(134,325,5,"#101617"), C(409,325,5,"#101617"),
+              C(183,325,3,"#101617"), C(360,325,3,"#101617")]
+
+    # Repository tracklist
+    parts += [T(532,100,"IN ROTATION",12,"#e4ad55",700,True,spacing=2),
+              T(964,100,"STARS",10,"#9aa9a5",700,True,"end",1)]
+    for i in range(5):
+        y = 113+i*43
+        if i >= len(tracks):
+            if i == 0:
+                parts += [T(532,y+26,"Waiting for repository data",15,"#9aa9a5")]
+            else:
+                parts += [R(532,y+20,432,1,"#252f2e")]
+            continue
+        r = tracks[i]
+        lang = r.get("language") or "Other"
+        if i == 0:
+            parts.append(R(523,y,441,40,"#26322e",7))
+        parts += [T(535,y+25,f"{i+1:02d}",12,"#e4ad55" if i==0 else "#849390",700,True),
+                  C(575,y+17,5,LANG_COLORS.get(lang,"#a4b7aa")),
+                  T(588,y+21,ellipsize(r["name"],29),17,"#f1ece0",700),
+                  T(588,y+34,ellipsize(lang,26),10,"#a6b1a9",400,True),
+                  T(954,y+24,display_number(r.get("stargazers_count",0)),13,"#e4ad55",700,True,"end")]
+    # Playback-inspired status, no fictional time or audio.
+    parts += [R(36,357,928,45,"#25332d",9),
+              '<path d="M54 371 L54 388 L67 379.5 Z" fill="#b9d796"/>',
+              T(80,383,"NOW IN ROTATION",11,"#b9d796",700,True,spacing=1.3),
+              T(242,384,ellipsize(top["name"],43) if top else "Awaiting first sync",17,"#f3e5ca",700),
+              T(946,383,"TOP TRACK",10,"#a6b1a9",700,True,"end",1)]
+    # Frequency display, values correspond to weekly contributions.
+    parts += [T(36,434,"CONTRIBUTION FREQUENCIES",13,"#e4ad55",700,True,spacing=1.4),
+              T(964,434,display_number(total)+" CONTRIBUTIONS / 52 WEEKS",11,"#9aa9a5",
+                700,True,"end"),
+              R(36,447,928,91,"#151f1f",9)]
+    if weekly is not None:
+        max_count = max(weekly + [1])
+        for i,v in enumerate(weekly):
+            bar = (v/max_count)*65
+            x = 48+i*17.6
+            height = max(2,bar)
+            fill = "#e0a84c" if v > 0 else "#45534a"
+            parts.append(R(f"{x:.2f}",f"{524-height:.2f}",12, f"{height:.2f}",fill,2))
+    else:
+        parts.append(T(500,499,"Contribution data not yet available",15,"#8a9b97",anchor="middle"))
+    parts += [T(36,554,"52 WEEKS AGO",10,"#849390",400,True),
+              T(964,554,"THIS WEEK",10,"#849390",400,True,"end")]
+
+    # Footer: compact, readable live stats strip
+    for i,(label,n) in enumerate([("PUBLIC REPOS",data["repo_count"]),
+                                   ("TOTAL STARS",data["stars"]),
+                                   ("FOLLOWERS",data["followers"])]):
+        x = 36+i*313
+        parts += [R(x,574,302,51,"#ede0c5",8),
+                  T(x+15,595,label,10,"#6e5637",700,True,spacing=1),
+                  T(x+287,609,display_number(n),26,"#242b2c",700,False,"end")]
+    parts.append("</svg>")
+    return "\n".join(parts)+"\n", tracks
+
+
+def update_credits(readme, tracks):
+    if readme.count(START) != 1 or readme.count(END) != 1:
+        raise ValueError("README must contain exactly one pair of mixtape markers")
+    before, remainder = readme.split(START)
+    _, after = remainder.split(END)
+    lines = []
+    for r in tracks:
+        url = r["html_url"]
+        lang = r.get("language") or "Other"
+        # GitHub repository names cannot contain Markdown delimiters.
+        lines.append(f'- [{r["name"]}]({url}) — {lang} · ★ {r.get("stargazers_count", 0):,}')
+    if not lines:
+        lines = ["*No public original repositories to display yet.*"]
+    return before + START + "\n" + "\n".join(lines) + "\n" + END + after
+
+
+def placeholder_data():
+    return {"username": "", "repos": [], "weekly": None, "repo_count": None,
+            "stars": None, "followers": None, "preview": False}
+
+
+def demo_data():
+    demo = placeholder_data()
+    demo.update(username="demo", preview=True, repo_count=5, stars=12, followers=8,
+                weekly=[2,1,2,2,3,2,3,2,1,4,8,2,1,3,2,6,3,4,2,3,3,7,3,2,2,8,
+                        13,10,19,4,3,2,3,12,16,2,3,6,4,5,4,25,11,8,4,18,11,20,12,25,6,18])
+    demo["repos"] = [
+        {"name": name, "language": lang, "stargazers_count": stars,
+         "pushed_at": f"2026-12-{25-i:02d}", "html_url": f"https://github.com/demo/{name}"}
+        for i,(name,lang,stars) in enumerate([("Cafe-Finder","Java",4),
+              ("CityRide_lite","Java",3),("Wordquest","Python",2),
+              ("StudyRoomBooking","C++",2),("Sudoku","Java",1)])]
+    return demo
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--placeholder", action="store_true", help="Generate an honest initial image")
+    modes.add_argument("--preview", type=Path, help="Write demo art to a separate file")
+    args = parser.parse_args()
+    cfg = json.loads((ROOT/"config.json").read_text())
+    if args.preview:
+        svg, _ = build_svg(cfg,demo_data())
+        args.preview.write_text(svg,encoding="utf-8")
+        return
+    if args.placeholder:
+        svg, _ = build_svg(cfg,placeholder_data())
+        (ROOT/"assets/mixtape.svg").write_text(svg,encoding="utf-8")
+        return
+    token = os.environ.get("GH_TOKEN")
+    username = os.environ.get("GITHUB_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if not token or not username:
+        sys.exit("Set GH_TOKEN and GITHUB_USERNAME, or run the included GitHub Actions workflow.")
+    data = collect(username,token)
+    svg, tracks = build_svg(cfg,data)
+    new_readme = update_credits((ROOT/"README.md").read_text(encoding="utf-8"),tracks)
+    (ROOT/"assets/mixtape.svg").write_text(svg,encoding="utf-8")
+    (ROOT/"README.md").write_text(new_readme,encoding="utf-8")
+    print(f"Generated mixtape for {username} ({len(tracks)} tracks).")
+
+
+if __name__ == "__main__":
+    main()

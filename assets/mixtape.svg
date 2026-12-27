@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title description">
+<title id="title">GitHub Mixtape</title>
+<desc id="description">Cassette-inspired profile, public repositories, stars, followers, and contribution activity over 52 weeks.</desc>
+<rect x="0" y="0" width="1000" height="650" rx="22" fill="#101617"/>
+<rect x="1" y="1" width="998" height="648" rx="22" fill="none" stroke="#394344"/>
+<text x="36" y="43" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">GITHUB / MIXTAPE</text>
+<text x="964" y="43" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="end" letter-spacing="1.4">SIDE A + SIDE B</text>
+<rect x="36" y="58" width="928" height="1" rx="0" fill="#303a3a"/>
+<rect x="36" y="81" width="471" height="264" rx="20" fill="#222a2e" stroke="#3d4749"/>
+<rect x="47" y="92" width="449" height="242" rx="15" fill="#171c20" stroke="#465051"/>
+<rect x="65" y="110" width="413" height="136" rx="11" fill="#f3e5ca"/>
+<rect x="65" y="110" width="413" height="31" rx="9" fill="#ae7124"/>
+<rect x="65" y="132" width="413" height="9" rx="0" fill="#ae7124"/>
+<text x="81" y="131" fill="#fff4dc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.5">A  /  MULTI-LANGUAGE</text>
+<text x="462" y="131" fill="#fff4dc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">STEREO</text>
+<text x="81" y="177" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="start">Eugene Mahaso</text>
+<text x="82" y="199" fill="#73532d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.6">CODE COLLECTION</text>
+<rect x="79" y="211" width="385" height="6" rx="3" fill="#d1b987"/>
+<rect x="79" y="221" width="385" height="3" rx="1.5" fill="#bd822f"/>
+<rect x="120" y="236" width="300" height="65" rx="32" fill="#101517" stroke="#4a4941"/>
+<rect x="151" y="251" width="238" height="30" rx="15" fill="#3a3124"/>
+<circle cx="164" cy="269" r="31" fill="#292925" stroke="#51483c"/><circle cx="164" cy="269" r="22" fill="#1a1b1b" stroke="#d0a765"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(0 164 269)"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(60 164 269)"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(120 164 269)"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(180 164 269)"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(240 164 269)"/><rect x="161" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(300 164 269)"/><circle cx="164" cy="269" r="7" fill="#b28243"/>
+<circle cx="376" cy="269" r="31" fill="#292925" stroke="#51483c"/><circle cx="376" cy="269" r="22" fill="#1a1b1b" stroke="#d0a765"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(0 376 269)"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(60 376 269)"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(120 376 269)"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(180 376 269)"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(240 376 269)"/><rect x="373" y="251" width="6" height="9" rx="1.5" fill="#e1cfad" transform="rotate(300 376 269)"/><circle cx="376" cy="269" r="7" fill="#b28243"/>
+<rect x="202" y="257" width="136" height="18" rx="5" fill="#51402c"/>
+<rect x="210" y="260" width="120" height="12" rx="4" fill="#be9152"/>
+<path d="M92 334 L116 312 H427 L451 334" fill="#222a2e" stroke="#424c50"/>
+<circle cx="56" cy="102" r="3" fill="#727b7a"/>
+<circle cx="487" cy="102" r="3" fill="#727b7a"/>
+<circle cx="56" cy="324" r="3" fill="#727b7a"/>
+<circle cx="487" cy="324" r="3" fill="#727b7a"/>
+<circle cx="134" cy="325" r="5" fill="#101617"/>
+<circle cx="409" cy="325" r="5" fill="#101617"/>
+<circle cx="183" cy="325" r="3" fill="#101617"/>
+<circle cx="360" cy="325" r="3" fill="#101617"/>
+<text x="532" y="100" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="2">IN ROTATION</text>
+<text x="964" y="100" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">STARS</text>
+<text x="532" y="139" fill="#9aa9a5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Waiting for repository data</text>
+<rect x="532" y="176" width="432" height="1" rx="0" fill="#252f2e"/>
+<rect x="532" y="219" width="432" height="1" rx="0" fill="#252f2e"/>
+<rect x="532" y="262" width="432" height="1" rx="0" fill="#252f2e"/>
+<rect x="532" y="305" width="432" height="1" rx="0" fill="#252f2e"/>
+<rect x="36" y="357" width="928" height="45" rx="9" fill="#25332d"/>
+<path d="M54 371 L54 388 L67 379.5 Z" fill="#b9d796"/>
+<text x="80" y="383" fill="#b9d796" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.3">NOW IN ROTATION</text>
+<text x="242" y="384" fill="#f3e5ca" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Awaiting first sync</text>
+<text x="946" y="383" fill="#a6b1a9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="end" letter-spacing="1">TOP TRACK</text>
+<text x="36" y="434" fill="#e4ad55" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.4">CONTRIBUTION FREQUENCIES</text>
+<text x="964" y="434" fill="#9aa9a5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">— CONTRIBUTIONS / 52 WEEKS</text>
+<rect x="36" y="447" width="928" height="91" rx="9" fill="#151f1f"/>
+<text x="500" y="499" fill="#8a9b97" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Contribution data not yet available</text>
+<text x="36" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="start">52 WEEKS AGO</text>
+<text x="964" y="554" fill="#849390" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="400" text-anchor="end">THIS WEEK</text>
+<rect x="36" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
+<text x="51" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">PUBLIC REPOS</text>
+<text x="323" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+<rect x="349" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
+<text x="364" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">TOTAL STARS</text>
+<text x="636" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+<rect x="662" y="574" width="302" height="51" rx="8" fill="#ede0c5"/>
+<text x="677" y="595" fill="#6e5637" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" font-weight="700" text-anchor="start" letter-spacing="1">FOLLOWERS</text>
+<text x="949" y="609" fill="#242b2c" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end">—</text>
+</svg>
