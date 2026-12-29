@@ -83,6 +83,7 @@ Other portfolio work includes Java desktop applications, SQL database design and
 ## In rotation — Live track credits
 
 <!-- MIXTAPE:START -->
+- [portfolio](https://github.com/eugnx/portfolio) — TypeScript · ★ 0
 - [CityRide_lite](https://github.com/eugnx/CityRide_lite) — Java · ★ 0
 - [frontend](https://github.com/eugnx/frontend) — Java · ★ 0
 - [TopTrumpCompleteClone](https://github.com/eugnx/TopTrumpCompleteClone) — C++ · ★ 0
